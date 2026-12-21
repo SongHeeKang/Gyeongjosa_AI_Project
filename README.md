@@ -48,6 +48,16 @@ flowchart LR
 
 ---
 
+## 🧩 FigJam으로 보기 — 화면 흐름도
+
+같은 화면 34장과 화면 사이 이동을 FigJam 보드로도 옮겼습니다. 구역(처음 실행 · 홈 · 기록하기 · 사람 · 행사 · 통계/설정)별로 나누고, 실선은 버튼으로 이동, 점선은 하단 탭으로 이동입니다. FigJam에서 스티커 메모나 댓글을 달며 함께 검토할 수 있습니다. (아래 이미지는 보드 윗부분입니다.)
+
+**[🧩 FigJam 보드 열기](https://www.figma.com/board/Bu6OGm6UcfAUGHLR5kpZBz)**
+
+[<img src="docs/images/app-flow-figjam.png" alt="FigJam 화면 흐름도" width="420">](https://www.figma.com/board/Bu6OGm6UcfAUGHLR5kpZBz)
+
+---
+
 ## 1. 기획 — Claude 웹에서 기획서와 시안
 
 Claude 웹의 문서와 디자인 캔버스로 기획서와 화면 시안을 함께 만들었습니다. 시안을 나란히 미리 보며 고르고, 기획서 안에 **VS Code의 Claude Code에 그대로 붙여 넣을 단계별 개발 요청문**까지 써 두었습니다.
