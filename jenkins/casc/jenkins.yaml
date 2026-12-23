@@ -1,0 +1,51 @@
+# Jenkins 설정 (Configuration as Code). 바꾼 뒤: Jenkins 관리 > Configuration as Code > Reload, 또는 ./setup.sh
+jenkins:
+  systemMessage: "경조사 장부 앱 자동화 (Appium · behave · Allure)"
+  numExecutors: 0                      # controller(도커)에서는 빌드하지 않는다
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "${JENKINS_ADMIN_ID}"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+  nodes:
+    - permanent:
+        name: "mac-android"            # 이 맥: 에뮬레이터 · Appium · adb 가 있는 곳
+        labelString: "mac-android"
+        remoteFS: "${AGENT_DIR}"
+        numExecutors: 1
+        mode: EXCLUSIVE
+        launcher:
+          inbound:
+            webSocket: true
+
+unclassified:
+  location:
+    url: "http://localhost:${JENKINS_PORT}/"
+
+tool:
+  allure:
+    installations:
+      - name: "allure"
+        home: "/opt/homebrew/opt/allure/libexec"   # 맥 에이전트의 brew allure
+
+jobs:
+  - script: |
+      pipelineJob('gyeongjosa-autotest') {
+        description('경조사 장부 앱 자동화. 에뮬레이터 · Appium 은 실행할 때 켜고 끝나면 끈다.')
+        // Jenkinsfile 의 parameters 와 같게 둔다 (첫 빌드부터 값을 고를 수 있게)
+        parameters {
+          stringParam('TARGET', 'features', '실행할 feature 파일 또는 폴더 (예: features/home.feature)')
+          stringParam('TAGS', '', '태그로 고르기 (예: @TC-REC-003, -slow). 비우면 전체')
+          booleanParam('BUILD_APP', false, '../gyeongjosa-book 을 debug APK로 새로 빌드해 이번 실행에만 설치 (에뮬레이터는 읽기 전용이라 끝나면 원래 앱으로 돌아감)')
+        }
+        definition {
+          cps {
+            script(new File('/project/Jenkinsfile').text.replace('@PROJECT_DIR@', System.getenv('PROJECT_DIR')))
+            sandbox(true)
+          }
+        }
+      }
