@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>경조사 장부 Android UI 자동화 · CI 실행 영상</title>
+<style>
+  :root { --fg:#0f172a; --muted:#475569; --line:#e2e8f0; --blue:#2563eb; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif; color:var(--fg); background:var(--bg); line-height:1.6; }
+  main { max-width: 1120px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  video { width: 100%; border-radius: 10px; border: 1px solid var(--line); background:#000; }
+  .stats { display:flex; flex-wrap:wrap; gap:12px; margin: 20px 0; }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 16px; min-width:140px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:13px; }
+  .links { display:flex; flex-wrap:wrap; gap:10px; margin-top: 8px; }
+  .links a { display:inline-block; padding:10px 16px; border-radius:8px; text-decoration:none; font-weight:600; border:1px solid var(--line); background:#fff; color:var(--fg); }
+  .links a.primary { background: var(--blue); color:#fff; border-color: var(--blue); }
+  p.note { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>경조사 장부 Android 앱 · UI 자동화 CI 실행 영상</h1>
+  <p class="lead">AI(Claude)와 함께 만든 앱을 Appium · behave로 자동화하고, Jenkins(Docker) + macOS 에이전트에서 전체 시나리오를 실행한 실제 화면입니다. 실제 28분 15초 실행을 약 33배속으로 줄였습니다.</p>
+  <video controls preload="metadata" poster="poster.png">
+    <source src="ci-run.mp4" type="video/mp4">
+  </video>
+  <div class="stats">
+    <div class="stat"><b>127</b><span>실행한 시나리오</span></div>
+    <div class="stat"><b>125</b><span>성공</span></div>
+    <div class="stat"><b>2</b><span>실패 (알려진 앱 결함)</span></div>
+    <div class="stat"><b>28분 15초</b><span>실행 시간 · 빌드 #8</span></div>
+    <div class="stat"><b>153</b><span>테스트케이스 (자동화 127)</span></div>
+  </div>
+  <div class="links">
+    <a class="primary" href="allure-report/">📊 Allure 리포트 열기</a>
+    <a href="flow/">🗺️ 앱 화면 흐름도</a>
+    <a href="https://github.com/SongHeeKang/Gyeongjosa_AI_Project">📁 저장소 (기획 → 개발 → 배포 → 테스트 → 자동화 → CI 전체 과정)</a>
+    <a href="https://github.com/SongHeeKang/Gyeongjosa_AI_Project/blob/main/docs/TESTCASES.md">📋 테스트케이스 153개</a>
+    <a href="https://play.google.com/store/apps/details?id=com.appmihk.gyeongjosa">📱 Google Play</a>
+  </div>
+  <p class="note">2026-12-18 14:42 실행 · 왼쪽: Jenkins 파이프라인 실시간 로그 · 오른쪽: 테스트 중인 에뮬레이터 화면 · 마지막: 빌드 결과와 Allure 리포트</p>
+</main>
+</body>
+</html>
